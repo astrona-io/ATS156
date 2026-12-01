@@ -91,7 +91,7 @@ domain                53/udp
 > On Fedora and RHEL, `ss` and `tcpdump` work the same. `nc` is Nmap's netcat (`nmap-ncat`); it also takes `-u` for UDP, and `--recv-only` or `-w` change when it exits.
 
 > [!TIP]
-> **Why this matters for cloud native:** a Kubernetes Service port has a `protocol` field, which is `TCP` unless you set `UDP`. The DNS Service of a cluster offers port 53 twice, once for each protocol, because Pods ask over UDP and switch to TCP for large answers.
+> **Why this matters for Cloud Native:** a Kubernetes Service port has a `protocol` field, which is `TCP` unless you set `UDP`. The DNS Service of a cluster offers port 53 twice, once for each protocol, because Pods ask over UDP and switch to TCP for large answers.
 
 You now know that UDP sends single datagrams with no connection and no confirmation, that a closed UDP port answers with an ICMP message that a client may never report, and that `ss -u` lists UDP sockets as `UNCONN`. You can also choose between TCP and UDP for a service and say why DNS uses both. The lab that follows asks you to find and use one service of each kind.
 

@@ -120,7 +120,7 @@ nc: connect to 127.0.0.1 port 9001 (tcp) failed: Connection refused
 > On Fedora and RHEL, `nc` is Nmap's netcat (the `nmap-ncat` package). It prints other messages, such as `Ncat: Connection refused.`, and closes on end of input without `-N`. `ss` and `tcpdump` work the same.
 
 > [!TIP]
-> **Why this matters for cloud native:** a Kubernetes readiness probe of type `tcpSocket` does exactly this handshake. The Pod counts as ready when the SYN gets a SYN-ACK, and a "Connection refused" keeps it out of its Service.
+> **Why this matters for Cloud Native:** a Kubernetes readiness probe of type `tcpSocket` does exactly this handshake. The Pod counts as ready when the SYN gets a SYN-ACK, and a "Connection refused" keeps it out of its Service.
 
 You can now read a TCP connection from its first packet to its last: the handshake with SYN, SYN-ACK and ACK, the data with its acknowledgements, and the close with a FIN from each side. You know the states `LISTEN`, `ESTAB` and `TIME-WAIT` in `ss`, and you know that "Connection refused" comes from an RST when nothing listens. TCP is not the only transport protocol, though, and not every service needs a connection.
 

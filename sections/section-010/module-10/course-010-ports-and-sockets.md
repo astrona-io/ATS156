@@ -53,7 +53,7 @@ Stop `nc` with Ctrl+C. The connection closes and its two `ESTAB` lines disappear
 > On Fedora and RHEL, `ss` comes from the same iproute2 package and prints the same columns. Older guides use `netstat -tln` from the net-tools package; `ss` replaces it.
 
 > [!TIP]
-> **Why this matters for cloud native:** a container port such as `containerPort: 8080` in a Kubernetes Pod is the same idea: the program in the container binds a socket to port 8080, and `ss -tln` inside the container shows it.
+> **Why this matters for Cloud Native:** a container port such as `containerPort: 8080` in a Kubernetes Pod is the same idea: the program in the container binds a socket to port 8080, and `ss -tln` inside the container shows it.
 
 You now know that a port is a 16-bit number that names a service, that a socket is the endpoint a program gets from the kernel, and that one connection is named by four values: two addresses and two ports. `ss -tln` lists listening sockets and `ss -tn` lists connections.
 

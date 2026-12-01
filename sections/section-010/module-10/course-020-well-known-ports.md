@@ -98,7 +98,7 @@ The same command with a port above 1023, such as `nc -l 8090`, works: `nc` waits
 > On Fedora and RHEL, `/etc/services` comes from the `setup` package and is much longer. The commands and the port ranges are the same. SELinux on Fedora and RHEL also labels ports, so a confined service such as `httpd` may only listen on the ports its policy allows; `semanage port -l` lists them.
 
 > [!TIP]
-> **Why this matters for cloud native:** container images often run as a non-root user, so a web server inside them listens on 8080 instead of 80. A Kubernetes Service can still offer port 80 to clients and send the traffic to `targetPort: 8080` in the Pod.
+> **Why this matters for Cloud Native:** container images often run as a non-root user, so a web server inside them listens on 8080 instead of 80. A Kubernetes Service can still offer port 80 to clients and send the traffic to `targetPort: 8080` in the Pod.
 
 You now know the four ports that appear in almost every network problem, how to look up any other service in `/etc/services` with `getent services`, and how the port numbers split into ranges. You also know why a normal user cannot listen on port 80. The lab that follows asks you to use all of this.
 

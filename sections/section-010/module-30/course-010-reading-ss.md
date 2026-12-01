@@ -66,7 +66,7 @@ The filter is easier to read than `grep`, and it matches the port exactly. A `gr
 > Older guides use `netstat -tulpn` from the net-tools package. It prints the same facts in other columns. Ubuntu 24.04 and Fedora no longer install net-tools by default; use `ss`. On Fedora and RHEL, `ss` is part of iproute and works the same.
 
 > [!TIP]
-> **Why this matters for cloud native:** `ss` works inside a container and in the network namespace of a Pod, for example through `kubectl debug`. When a Service has no working endpoints, `ss -tln` in the Pod shows whether the application listens on the `targetPort` at all.
+> **Why this matters for Cloud Native:** `ss` works inside a container and in the network namespace of a Pod, for example through `kubectl debug`. When a Service has no working endpoints, `ss -tln` in the Pod shows whether the application listens on the `targetPort` at all.
 
 You can now list every listening socket of a host with `sudo ss -tulpn`, read each column, and narrow the list with a filter. The column that matters most for reachability is `Local Address`: the address a socket is bound to decides which clients can connect.
 

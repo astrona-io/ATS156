@@ -121,7 +121,7 @@ Binding to `127.0.0.1` is not a bug in itself. It is the safe choice for a servi
 > On Fedora and RHEL, `ss`, `systemctl edit` and `systemctl revert` work the same. `firewalld` runs by default there and blocks ports that are not allowed. A service on `0.0.0.0` can then still be unreachable from other hosts. Allow the port with `sudo firewall-cmd --add-port=8080/tcp`; this lasts until the next reload, and `--permanent` keeps it. A port that `firewalld` blocks usually gives a time-out or "No route to host", not "Connection refused".
 
 > [!TIP]
-> **Why this matters for cloud native:** a process inside a container that listens on `127.0.0.1` is unreachable through `docker run -p` or a Kubernetes Service, because that traffic arrives on the container's own network interface. Container images therefore make their servers listen on `0.0.0.0`.
+> **Why this matters for Cloud Native:** a process inside a container that listens on `127.0.0.1` is unreachable through `docker run -p` or a Kubernetes Service, because that traffic arrives on the container's own network interface. Container images therefore make their servers listen on `0.0.0.0`.
 
 You now know what the bind addresses `127.0.0.1`, `0.0.0.0`, one interface address and `*` mean. You can tell from a client that a service listens on the wrong address, change the address of a systemd service with a drop-in file, restart it and undo the change. The lab that follows asks you to do this across two hosts.
 
