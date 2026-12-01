@@ -1,0 +1,192 @@
+# Knowledge check for section 010, module 30. Contract: scripts/ci/question-bank.schema.json.
+# Keep question ids stable once published.
+schema_version: 1
+kind: question_bank
+id: ats156-010-03
+course_id: ATS156
+status: alpha
+provenance: Original practice material written for this course; not official exam questions.
+scope:
+  type: section
+  id: section-010
+  title: Listening Services
+placement:
+  position: after
+  reading: sections/section-010/module-30/course-100-summary.md
+questions:
+- id: ats156-010-03-q01
+  type: single_choice
+  difficulty: beginner
+  learning_objective: List listening sockets with ss.
+  source_readings:
+  - sections/section-010/module-30/course-010-reading-ss.md
+  prompt: Which command lists every listening TCP and UDP socket of the host, with numbers and the program that owns each socket?
+  options:
+  - id: a
+    text: '`sudo ss -tulpn`'
+    explanation: Correct.
+  - id: b
+    text: '`ss -tn`'
+    explanation: That lists open TCP connections, not listening sockets, and no programs.
+  - id: c
+    text: '`ip -br addr`'
+    explanation: That lists interfaces and addresses.
+  - id: d
+    text: '`getent services`'
+    explanation: That reads the service list, not the sockets.
+  correct_option: a
+  explanation: '`-t` TCP, `-u` UDP, `-l` listening, `-p` programs, `-n` numbers; `sudo` shows the programs of every user.'
+- id: ats156-010-03-q02
+  type: single_choice
+  difficulty: beginner
+  learning_objective: Explain why ss -p needs sudo.
+  source_readings:
+  - sections/section-010/module-30/course-010-reading-ss.md
+  prompt: '`ss -tulpn` as `student` shows the sockets of a web server, but the `Process` column is empty. Why?'
+  options:
+  - id: a
+    text: The web server has crashed.
+    explanation: The socket is still listed, so the server runs.
+  - id: b
+    text: '`-p` works only for UDP sockets.'
+    explanation: '`-p` works for TCP and UDP.'
+  - id: c
+    text: The kernel shows the owner of a socket only to the program's user and to root.
+    explanation: Correct. Run it with `sudo`.
+  - id: d
+    text: The web server uses no file descriptor.
+    explanation: Every socket has a file descriptor.
+  correct_option: c
+  explanation: Without `sudo`, `ss -p` cannot see the programs of other users.
+- id: ats156-010-03-q03
+  type: single_choice
+  difficulty: intermediate
+  learning_objective: Read the columns of ss.
+  source_readings:
+  - sections/section-010/module-30/course-010-reading-ss.md
+  prompt: On a listening TCP socket, what does the `Send-Q` column show?
+  options:
+  - id: a
+    text: Bytes that wait to be sent to a client.
+    explanation: That is its meaning on a connected socket.
+  - id: b
+    text: The number of clients that are connected now.
+    explanation: '`ss` lists each connection on its own line.'
+  - id: c
+    text: The port the socket listens on.
+    explanation: The port is in the `Local Address:Port` column.
+  - id: d
+    text: 'The backlog: the largest number of waiting connections the kernel keeps.'
+    explanation: Correct.
+  correct_option: d
+  explanation: On a listening socket, `Recv-Q` is the number of waiting connections and `Send-Q` the backlog.
+- id: ats156-010-03-q04
+  type: single_choice
+  difficulty: beginner
+  learning_objective: Explain the bind address 127.0.0.1.
+  source_readings:
+  - sections/section-010/module-30/course-020-bind-addresses-and-reachability.md
+  prompt: A service listens on `127.0.0.1:8080`. Who can connect to it?
+  options:
+  - id: a
+    text: Every host on the same network.
+    explanation: That needs `0.0.0.0` or an interface address.
+  - id: b
+    text: Only programs on the same host.
+    explanation: Correct. Loopback traffic never leaves the host.
+  - id: c
+    text: Only hosts in the same subnet as 127.0.0.1.
+    explanation: '`127.0.0.1` is loopback, not a network that other hosts share.'
+  - id: d
+    text: Nobody, because 127.0.0.1 is not a real address.
+    explanation: Programs on the same host can connect.
+  correct_option: b
+  explanation: '`127.0.0.1` accepts connections from the same host only.'
+- id: ats156-010-03-q05
+  type: single_choice
+  difficulty: beginner
+  learning_objective: Explain the bind address 0.0.0.0.
+  source_readings:
+  - sections/section-010/module-30/course-020-bind-addresses-and-reachability.md
+  prompt: '`ss -tln` shows `0.0.0.0:8081` as the local address. What does it mean?'
+  options:
+  - id: a
+    text: The service listens on every IPv4 address of the host.
+    explanation: Correct.
+  - id: b
+    text: The service listens on no address and cannot be reached.
+    explanation: '`0.0.0.0` as a bind address means every IPv4 address.'
+  - id: c
+    text: The service listens only on IPv6.
+    explanation: IPv6 addresses appear in square brackets or as `*`.
+  - id: d
+    text: The service listens only on the default gateway.
+    explanation: A service binds to addresses of its own host.
+  correct_option: a
+  explanation: '`0.0.0.0` covers loopback, the network card and every other IPv4 address of the host.'
+- id: ats156-010-03-q06
+  type: single_choice
+  difficulty: intermediate
+  learning_objective: Diagnose a local-only service.
+  source_readings:
+  - sections/section-010/module-30/course-020-bind-addresses-and-reachability.md
+  prompt: '`curl http://127.0.0.1:8080/` works on a server, but from another host `nc -zv 10.10.56.20 8080` prints `Connection refused`. `ss -tln` on the server shows `127.0.0.1:8080`. What is wrong?'
+  options:
+  - id: a
+    text: A firewall drops the packets.
+    explanation: A drop gives a time-out, not a refusal.
+  - id: b
+    text: The service has crashed.
+    explanation: '`curl` on loopback works, so it runs.'
+  - id: c
+    text: The network between the hosts is down.
+    explanation: The RST came back, so the network works.
+  - id: d
+    text: The service is bound to the loopback address only.
+    explanation: Correct. Change its bind address and restart it.
+  correct_option: d
+  explanation: A service on `127.0.0.1` refuses connections that arrive on any other address.
+- id: ats156-010-03-q07
+  type: single_choice
+  difficulty: intermediate
+  learning_objective: Change the bind address of a systemd service.
+  source_readings:
+  - sections/section-010/module-30/course-020-bind-addresses-and-reachability.md
+  prompt: You changed the bind address in the configuration file of a running service. `ss -tln` still shows the old address. What is missing?
+  options:
+  - id: a
+    text: A reboot of the host.
+    explanation: A restart of the service is enough.
+  - id: b
+    text: A restart of the service, for example `sudo systemctl restart <service>`.
+    explanation: Correct. The program reads its configuration when it starts.
+  - id: c
+    text: Running `ss` with `sudo`.
+    explanation: '`sudo` changes only the `Process` column.'
+  - id: d
+    text: '`systemctl revert <service>`.'
+    explanation: That removes drop-in files and undoes changes.
+  correct_option: b
+  explanation: A changed configuration takes effect when the service starts again.
+- id: ats156-010-03-q08
+  type: single_choice
+  difficulty: intermediate
+  learning_objective: Undo a systemd drop-in change.
+  source_readings:
+  - sections/section-010/module-30/course-020-bind-addresses-and-reachability.md
+  prompt: You changed `ExecStart=` of `bridge-web` with `sudo systemctl edit bridge-web`. Which commands bring back the original command?
+  options:
+  - id: a
+    text: '`sudo systemctl disable bridge-web`'
+    explanation: That stops the service from starting at boot; the drop-in stays.
+  - id: b
+    text: '`sudo systemctl daemon-reload`'
+    explanation: That reloads the files but keeps the drop-in.
+  - id: c
+    text: '`sudo systemctl revert bridge-web`, then `sudo systemctl restart bridge-web`'
+    explanation: Correct.
+  - id: d
+    text: '`sudo ss -K sport = :8080`'
+    explanation: That closes sockets; it does not change the unit.
+  correct_option: c
+  explanation: '`systemctl revert` removes the drop-in files of a unit; a restart applies the original command.'

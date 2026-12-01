@@ -1,0 +1,11 @@
+{
+  "lab": "ats-156-lab-010-03-01",
+  "runtime": "qemu",
+  "workspace": "/home/student/report-156-010-03-01",
+  "vms": [
+    "relay",
+    "scout"
+  ],
+  "grader": "scout",
+  "behavior": []
+}

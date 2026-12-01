@@ -1,0 +1,192 @@
+# Knowledge check for section 010, module 20. Contract: scripts/ci/question-bank.schema.json.
+# Keep question ids stable once published.
+schema_version: 1
+kind: question_bank
+id: ats156-010-02
+course_id: ATS156
+status: alpha
+provenance: Original practice material written for this course; not official exam questions.
+scope:
+  type: section
+  id: section-010
+  title: TCP And UDP
+placement:
+  position: after
+  reading: sections/section-010/module-20/course-100-summary.md
+questions:
+- id: ats156-010-02-q01
+  type: single_choice
+  difficulty: beginner
+  learning_objective: Describe the TCP three-way handshake.
+  source_readings:
+  - sections/section-010/module-20/course-010-the-tcp-handshake.md
+  prompt: In which order do the packets of the TCP three-way handshake travel?
+  options:
+  - id: a
+    text: ACK, SYN, SYN-ACK
+    explanation: The handshake starts with SYN.
+  - id: b
+    text: SYN, ACK, FIN
+    explanation: FIN closes a connection; it is not part of the handshake.
+  - id: c
+    text: SYN from the client, SYN-ACK from the server, ACK from the client
+    explanation: Correct.
+  - id: d
+    text: SYN-ACK from the server, SYN from the client, ACK from the server
+    explanation: The client always sends the first SYN.
+  correct_option: c
+  explanation: The client sends SYN, the server answers SYN-ACK, and the client confirms with ACK.
+- id: ats156-010-02-q02
+  type: single_choice
+  difficulty: beginner
+  learning_objective: Read TCP flags in tcpdump output.
+  source_readings:
+  - sections/section-010/module-20/course-010-the-tcp-handshake.md
+  prompt: A `tcpdump` line shows `Flags [S.]`. Which packet is it?
+  options:
+  - id: a
+    text: A SYN-ACK, the server's answer to a SYN.
+    explanation: Correct. `S` is SYN and the dot is ACK.
+  - id: b
+    text: A reset that refuses the connection.
+    explanation: A reset shows `R`.
+  - id: c
+    text: A packet with data.
+    explanation: Data packets usually show `P.` and a length above 0.
+  - id: d
+    text: A FIN that closes the connection.
+    explanation: A FIN shows `F`.
+  correct_option: a
+  explanation: In `tcpdump`, `S` is SYN, `.` is ACK, `P` is PSH, `F` is FIN and `R` is RST.
+- id: ats156-010-02-q03
+  type: single_choice
+  difficulty: intermediate
+  learning_objective: Explain how TCP makes delivery reliable.
+  source_readings:
+  - sections/section-010/module-20/course-010-the-tcp-handshake.md
+  prompt: How does a TCP sender know that its data arrived?
+  options:
+  - id: a
+    text: The receiver sends the data back.
+    explanation: That is what an echo service does, not TCP.
+  - id: b
+    text: The router confirms each packet.
+    explanation: Routers do not confirm TCP data.
+  - id: c
+    text: It cannot know; TCP has no confirmation.
+    explanation: That describes UDP.
+  - id: d
+    text: The receiver sends an ACK with the next sequence number it expects, and the sender sends missing data again.
+    explanation: Correct.
+  correct_option: d
+  explanation: Sequence numbers count the bytes, and ACKs confirm them. Data without an ACK is sent again.
+- id: ats156-010-02-q04
+  type: single_choice
+  difficulty: intermediate
+  learning_objective: Name the TCP states shown by ss.
+  source_readings:
+  - sections/section-010/module-20/course-010-the-tcp-handshake.md
+  prompt: Right after a client closed a connection, `ss -tan` shows the client's side in the state `TIME-WAIT`. What does that mean?
+  options:
+  - id: a
+    text: The connection is stuck and needs a restart of the service.
+    explanation: TIME-WAIT is normal and ends by itself.
+  - id: b
+    text: The connection is closed, and the kernel keeps it for about a minute to catch late packets.
+    explanation: Correct.
+  - id: c
+    text: The client waits for the server to accept the connection.
+    explanation: That happens before the connection is established.
+  - id: d
+    text: The server still sends data.
+    explanation: Both FINs were sent; no more data flows.
+  correct_option: b
+  explanation: The side that closes first keeps the connection in `TIME-WAIT` for about one minute on Linux.
+- id: ats156-010-02-q05
+  type: single_choice
+  difficulty: beginner
+  learning_objective: Explain Connection refused.
+  source_readings:
+  - sections/section-010/module-20/course-010-the-tcp-handshake.md
+  prompt: '`nc -v 127.0.0.1 9001` prints `Connection refused`. What happened on the network?'
+  options:
+  - id: a
+    text: A firewall dropped the SYN, and the client timed out.
+    explanation: A drop gives no answer and a time-out, not a refusal.
+  - id: b
+    text: The client never sent a packet.
+    explanation: The client sent a SYN.
+  - id: c
+    text: The host answered the SYN with an RST, because no socket listens on port 9001.
+    explanation: Correct.
+  - id: d
+    text: The server accepted the connection and closed it at once.
+    explanation: An accepted connection completes the handshake first.
+  correct_option: c
+  explanation: '"Connection refused" means the host is reachable but nothing listens on that address and port.'
+- id: ats156-010-02-q06
+  type: single_choice
+  difficulty: beginner
+  learning_objective: Send a UDP datagram with nc.
+  source_readings:
+  - sections/section-010/module-20/course-020-udp-and-when-to-use-it.md
+  prompt: Which command sends one line to UDP port 9007 on the local host and waits one second for an answer?
+  options:
+  - id: a
+    text: '`printf ''hello\n'' | nc -u -w 1 127.0.0.1 9007`'
+    explanation: Correct. `-u` selects UDP.
+  - id: b
+    text: '`printf ''hello\n'' | nc -N 127.0.0.1 9007`'
+    explanation: Without `-u`, `nc` uses TCP.
+  - id: c
+    text: '`ss -uln "sport = :9007"`'
+    explanation: '`ss` lists sockets; it sends no data.'
+  - id: d
+    text: '`nc -l -u 9007`'
+    explanation: That listens on the port instead of sending to it.
+  correct_option: a
+  explanation: '`nc -u` sends UDP datagrams; `-w 1` sets a one-second time-out.'
+- id: ats156-010-02-q07
+  type: single_choice
+  difficulty: intermediate
+  learning_objective: Explain why UDP clients may report no error.
+  source_readings:
+  - sections/section-010/module-20/course-020-udp-and-when-to-use-it.md
+  prompt: '`nc -u -w 1 127.0.0.1 9008` exits with status 0, but nothing listens on UDP port 9008. Why is there no error?'
+  options:
+  - id: a
+    text: UDP ports below 10000 always accept data.
+    explanation: No such rule exists.
+  - id: b
+    text: The kernel queues the datagram until a program listens.
+    explanation: The kernel drops a datagram for a closed port.
+  - id: c
+    text: '`nc` retries until a program answers.'
+    explanation: UDP has no retries.
+  - id: d
+    text: UDP has no connection; the ICMP port unreachable message comes back, but `nc` does not report it.
+    explanation: Correct. With UDP, silence is not proof of delivery.
+  correct_option: d
+  explanation: A closed UDP port answers with ICMP port unreachable, which a client such as `nc -u` may never report.
+- id: ats156-010-02-q08
+  type: single_choice
+  difficulty: beginner
+  learning_objective: Choose between TCP and UDP.
+  source_readings:
+  - sections/section-010/module-20/course-020-udp-and-when-to-use-it.md
+  prompt: Which service uses UDP for its normal requests and falls back to TCP for large answers?
+  options:
+  - id: a
+    text: SSH
+    explanation: SSH uses TCP only.
+  - id: b
+    text: DNS
+    explanation: Correct. DNS uses port 53 on both protocols.
+  - id: c
+    text: HTTPS
+    explanation: HTTPS uses TCP port 443.
+  - id: d
+    text: HTTP
+    explanation: HTTP uses TCP.
+  correct_option: b
+  explanation: DNS sends normal lookups over UDP and switches to TCP for large answers and zone transfers.

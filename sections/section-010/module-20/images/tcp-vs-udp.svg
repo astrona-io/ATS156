@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 840 330" width="840" height="330" role="img" aria-labelledby="title desc">
+  <title id="title">TCP and UDP side by side</title>
+  <desc id="desc">Left: TCP. The client sends SYN, gets SYN-ACK, sends ACK, then sends data and gets an ACK. If nothing listens, the host answers the SYN with RST and the client reports Connection refused. Right: UDP. The client sends one datagram and gets one datagram back. If nothing listens, the host answers with ICMP port unreachable, and nc reports nothing.</desc>
+  <style>
+    .box { fill: #f4f5f7; stroke: #5b6472; stroke-width: 1.5; }
+    .ok { fill: #e3f5e8; stroke: #2f855a; stroke-width: 1.5; }
+    .link { fill: #eef2fb; stroke: #4a6fa5; stroke-width: 1.5; }
+    .warn { fill: #fdf3e1; stroke: #b7791f; stroke-width: 1.5; }
+    text { font-family: system-ui, -apple-system, "Segoe UI", sans-serif; font-size: 14px; fill: #1f2933; }
+    .code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 13px; }
+    .label { font-size: 13px; font-weight: 600; fill: #7b8494; }
+    .strong { font-weight: 600; }
+  </style>
+  <rect class="link" x="20" y="20" width="390" height="190" rx="8"/>
+  <text class="strong" x="36" y="46">TCP: connection first</text>
+  <text class="code" x="36" y="76">client → [S]    SYN</text>
+  <text class="code" x="36" y="100">server → [S.]   SYN-ACK</text>
+  <text class="code" x="36" y="124">client → [.]    ACK</text>
+  <text class="code" x="36" y="148">client → [P.]   data, length 6</text>
+  <text class="code" x="36" y="172">server → [.]    ack 7</text>
+  <text x="36" y="198">every byte confirmed, in order</text>
+  <rect class="ok" x="430" y="20" width="390" height="190" rx="8"/>
+  <text class="strong" x="446" y="46">UDP: one datagram each way</text>
+  <text class="code" x="446" y="76">client → UDP, length 6</text>
+  <text class="code" x="446" y="100">server → UDP, length 6</text>
+  <text x="446" y="148">no handshake, no ACK</text>
+  <text x="446" y="172">no state but UNCONN in ss</text>
+  <text x="446" y="198">a lost datagram is not sent again</text>
+  <rect class="warn" x="20" y="230" width="390" height="80" rx="8"/>
+  <text class="label" x="36" y="252">nothing listens on the port</text>
+  <text class="code" x="36" y="276">server → [R.]   RST</text>
+  <text class="code" x="36" y="298">nc: ... Connection refused</text>
+  <rect class="warn" x="430" y="230" width="390" height="80" rx="8"/>
+  <text class="label" x="446" y="252">nothing listens on the port</text>
+  <text class="code" x="446" y="276">host → ICMP udp port unreachable</text>
+  <text class="code" x="446" y="298">nc -u: no message, exit status 0</text>
+</svg>

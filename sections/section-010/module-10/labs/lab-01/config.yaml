@@ -1,0 +1,58 @@
+apiVersion: astrona.io/v1
+metadata:
+  name: ats-156-lab-010-01-01
+  docs:
+    prerequisites: docs/prerequisites.md
+    examQuestion: question.md
+    caseStudy: docs/case-study.md
+    guide: solution.md
+runtime:
+  # One Ubuntu 24.04 VM with getent and the netbase service list. The image
+  # reference below is the only place to change when the course moves to
+  # another base image.
+  type: qemu
+  qemu:
+  - image:
+      type: oci
+      source: ghcr.io/astrona-io/ubuntu-qcow2-image:24.04-cks
+    cpus: 2
+    memoryMB: 2048
+    diskSizeGB: 25
+    display: false
+bootstrap:
+  init:
+  - name: seed-private-environment
+    type: file
+    source: vm/install.sh
+teardown:
+  keepCluster: false
+testing:
+  init:
+  - name: verify-start
+    description: Verify the starting state and reject the unfinished lab
+    type: file
+    source: vm/verify-start.sh
+  - name: reference-result
+    type: file
+    source: vm/apply-solution.sh
+  - name: wait-solved
+    description: Wait until the reference solution settles and every outcome passes
+    type: file
+    source: vm/wait-solved.sh
+validation:
+  scripts:
+  - name: well-known
+    description: "ports.txt in the workspace has the lines ssh=22, dns=53, http=80 and https=443"
+    type: file
+    source: vm/validate-well-known.sh
+    points: 1
+  - name: service-lookup
+    description: "ports.txt has a telemetry= line with the port of the lab service scout-telemetry in /etc/services"
+    type: file
+    source: vm/validate-service-lookup.sh
+    points: 1
+  - name: port-name
+    description: "ports.txt has a service= line with the service name of the port in unknown-port.txt"
+    type: file
+    source: vm/validate-port-name.sh
+    points: 1

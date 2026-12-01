@@ -1,0 +1,84 @@
+apiVersion: astrona.io/v1
+metadata:
+  name: ats-156-lab-010-03-01
+  docs:
+    prerequisites: docs/prerequisites.md
+    examQuestion: question.md
+    caseStudy: docs/case-study.md
+    guide: solution.md
+runtime:
+  # Two Ubuntu 24.04 VMs on the lab segment 10.10.56.0/24: relay runs the
+  # web server, scout is the learner's workstation and the grading VM. The
+  # image reference is the only place to change when the course moves to
+  # another base image.
+  type: qemu
+  networks:
+  - name: lab
+    cidr: 10.10.56.0/24
+  qemu:
+  - name: relay
+    image:
+      type: oci
+      source: ghcr.io/astrona-io/ubuntu-qcow2-image:24.04-cks
+    cpus: 1
+    memoryMB: 1024
+    diskSizeGB: 25
+    display: false
+    networks:
+    - name: lab
+      ipv4: 10.10.56.20
+    bootstrap:
+      init:
+      - name: seed-relay
+        type: file
+        source: vm/install-relay.sh
+  - name: scout
+    image:
+      type: oci
+      source: ghcr.io/astrona-io/ubuntu-qcow2-image:24.04-cks
+    cpus: 1
+    memoryMB: 1024
+    diskSizeGB: 25
+    display: false
+    networks:
+    - name: lab
+      ipv4: 10.10.56.10
+    sshAccess:
+    - relay
+    bootstrap:
+      init:
+      - name: seed-scout
+        type: file
+        source: vm/install-scout.sh
+    validation:
+      scripts:
+      - name: listen-address
+        description: "report.txt on scout has a listen= line with the address and port relay-status listened on at the start"
+        type: file
+        source: vm/validate-listen-address.sh
+        points: 1
+      - name: remote-reachable
+        description: "scout gets the relay-status page from 10.10.56.20 on the port of the service"
+        type: file
+        source: vm/validate-remote-reachable.sh
+        points: 1
+      - name: config-fixed
+        description: "relay-status on relay is enabled and active, keeps its port and no longer binds to a loopback address"
+        type: file
+        source: vm/validate-config-fixed.sh
+        points: 1
+teardown:
+  keepCluster: false
+testing:
+  init:
+  - name: verify-start
+    description: Verify the starting state and reject the unfinished lab
+    type: file
+    source: vm/verify-start.sh
+  - name: reference-result
+    type: file
+    source: vm/apply-solution.sh
+  - name: wait-solved
+    description: Wait until the reference solution settles and every outcome passes
+    type: file
+    source: vm/wait-solved.sh
