@@ -108,8 +108,12 @@ sudo systemctl enable --quiet beacon telemetry
 sudo systemctl restart beacon telemetry
 new_workspace "$workspace"
 # Fail the start when a service does not answer as the task describes.
+# Both services need a moment to start; wait for each one to listen.
 for attempt in $(seq 1 30); do
-  [[ "$(nc -w 2 127.0.0.1 "$beacon_port" </dev/null 2>/dev/null)" == "beacon code $beacon_code" ]] && break
+  if [[ "$(nc -w 2 127.0.0.1 "$beacon_port" </dev/null 2>/dev/null)" == "beacon code $beacon_code" ]] &&
+    [[ -n "$(ss -Huln "sport = :$telemetry_port")" ]]; then
+    break
+  fi
   sleep 1
 done
 [[ "$(nc -w 2 127.0.0.1 "$beacon_port" </dev/null)" == "beacon code $beacon_code" ]]
