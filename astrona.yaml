@@ -62,7 +62,7 @@ modules:
     difficulty: beginner
     estimated_duration: 10m
     topic: ports
-    task_kind: investigate
+    task_kind: build
     learning_goals:
     - Name the well-known ports of SSH, DNS, HTTP and HTTPS, and look up service names and ports
       in /etc/services with getent services.
@@ -107,7 +107,7 @@ modules:
     difficulty: intermediate
     estimated_duration: 15m
     topic: transport
-    task_kind: investigate
+    task_kind: build
     learning_goals:
     - Find a TCP and a UDP service with ss, read data from the TCP service and send a datagram
       to the UDP service with nc.
@@ -157,7 +157,7 @@ modules:
     difficulty: intermediate
     estimated_duration: 15m
     topic: listening-services
-    task_kind: troubleshoot
+    task_kind: troubleshooting
     learning_goals:
     - Find the bind address of a service with ss, change it to a network address in the service
       configuration and test the service from a second host.
