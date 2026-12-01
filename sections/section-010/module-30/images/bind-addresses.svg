@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 840 330" width="840" height="330" role="img" aria-labelledby="title desc">
+  <title id="title">Which bind address accepts which connection</title>
+  <desc id="desc">One host with two addresses, the loopback address 127.0.0.1 and the interface address 192.168.156.10 on lab0. bridge-web is bound to 127.0.0.1 port 8080: a connection to 127.0.0.1 port 8080 succeeds, a connection to 192.168.156.10 port 8080 is refused. bridge-api is bound to 0.0.0.0 port 8081: connections to both addresses succeed.</desc>
+  <style>
+    .box { fill: #f4f5f7; stroke: #5b6472; stroke-width: 1.5; }
+    .ok { fill: #e3f5e8; stroke: #2f855a; stroke-width: 1.5; }
+    .link { fill: #eef2fb; stroke: #4a6fa5; stroke-width: 1.5; }
+    .warn { fill: #fdf3e1; stroke: #b7791f; stroke-width: 1.5; }
+    text { font-family: system-ui, -apple-system, "Segoe UI", sans-serif; font-size: 14px; fill: #1f2933; }
+    .code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 13px; }
+    .label { font-size: 13px; font-weight: 600; fill: #7b8494; }
+    .strong { font-weight: 600; }
+    .pass { stroke: #2f855a; stroke-width: 1.8; fill: none; marker-end: url(#green); }
+    .fail { stroke: #b7791f; stroke-width: 1.8; fill: none; stroke-dasharray: 6 4; }
+  </style>
+  <defs>
+    <marker id="green" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 z" fill="#2f855a"/>
+    </marker>
+  </defs>
+  <text class="label" x="20" y="24">client connects to</text>
+  <rect class="link" x="20" y="40" width="230" height="50" rx="8"/>
+  <text class="code" x="36" y="70">127.0.0.1 (lo)</text>
+  <rect class="link" x="20" y="220" width="230" height="50" rx="8"/>
+  <text class="code" x="36" y="250">192.168.156.10 (lab0)</text>
+  <text class="label" x="560" y="24">listening socket</text>
+  <rect class="warn" x="560" y="40" width="260" height="70" rx="8"/>
+  <text class="strong" x="576" y="64">bridge-web</text>
+  <text class="code" x="576" y="88">127.0.0.1:8080</text>
+  <rect class="ok" x="560" y="200" width="260" height="70" rx="8"/>
+  <text class="strong" x="576" y="224">bridge-api</text>
+  <text class="code" x="576" y="248">0.0.0.0:8081</text>
+  <path class="pass" d="M250 62 L556 70"/>
+  <text class="code" x="330" y="56">:8080 accepted</text>
+  <path class="fail" d="M250 236 L520 104"/>
+  <text class="code" x="420" y="150">:8080 refused (RST)</text>
+  <path class="pass" d="M250 80 L556 222"/>
+  <text class="code" x="270" y="140">:8081 accepted</text>
+  <path class="pass" d="M250 250 L556 245"/>
+  <text class="code" x="330" y="268">:8081 accepted</text>
+  <text x="20" y="310">0.0.0.0 covers every IPv4 address of the host; 127.0.0.1 covers loopback only.</text>
+</svg>

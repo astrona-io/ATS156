@@ -1,0 +1,192 @@
+# Knowledge check for section 010, module 10. Contract: scripts/ci/question-bank.schema.json.
+# Keep question ids stable once published.
+schema_version: 1
+kind: question_bank
+id: ats156-010-01
+course_id: ATS156
+status: alpha
+provenance: Original practice material written for this course; not official exam questions.
+scope:
+  type: section
+  id: section-010
+  title: Ports And Sockets
+placement:
+  position: after
+  reading: sections/section-010/module-10/course-100-summary.md
+questions:
+- id: ats156-010-01-q01
+  type: single_choice
+  difficulty: beginner
+  learning_objective: Explain what a port is.
+  source_readings:
+  - sections/section-010/module-10/course-010-ports-and-sockets.md
+  prompt: A host runs an SSH server and a web server on the same IP address. What lets the host give each arriving packet to the right program?
+  options:
+  - id: a
+    text: The MAC address in the frame.
+    explanation: The MAC address names a network card, not a program.
+  - id: b
+    text: The destination port in the TCP or UDP header.
+    explanation: Correct. The destination port names the service the packet is for.
+  - id: c
+    text: The TTL value in the IP header.
+    explanation: The TTL limits how many routers a packet may cross.
+  - id: d
+    text: The host name in the packet.
+    explanation: Packets carry addresses and ports, not host names.
+  correct_option: b
+  explanation: A port is a 16-bit number in the TCP or UDP header that names one service on a host.
+- id: ats156-010-01-q02
+  type: single_choice
+  difficulty: beginner
+  learning_objective: State the range of port numbers.
+  source_readings:
+  - sections/section-010/module-10/course-010-ports-and-sockets.md
+  prompt: Which range holds every valid TCP or UDP port number?
+  options:
+  - id: a
+    text: 0 to 1023
+    explanation: That is only the system port range.
+  - id: b
+    text: 1 to 255
+    explanation: A port is a 16-bit number, much larger than 255.
+  - id: c
+    text: 1024 to 49151
+    explanation: That is only the user port range.
+  - id: d
+    text: 0 to 65535
+    explanation: Correct. A port is a 16-bit number.
+  correct_option: d
+  explanation: Ports are 16-bit numbers from 0 to 65535.
+- id: ats156-010-01-q03
+  type: single_choice
+  difficulty: beginner
+  learning_objective: Read a listening socket in ss output.
+  source_readings:
+  - sections/section-010/module-10/course-010-ports-and-sockets.md
+  prompt: '`ss -tln` prints `LISTEN 0 5 127.0.0.1:8080 0.0.0.0:*`. What does `127.0.0.1:8080` show?'
+  options:
+  - id: a
+    text: The address and port the server socket is bound to.
+    explanation: Correct. It is the local address and port of the listening socket.
+  - id: b
+    text: The address of the last client that connected.
+    explanation: Clients appear in the peer column of connected sockets.
+  - id: c
+    text: The default gateway of the host.
+    explanation: '`ss` shows sockets, not routes.'
+  - id: d
+    text: A blocked port.
+    explanation: '`LISTEN` means the socket waits for clients.'
+  correct_option: a
+  explanation: A server binds its socket to an address and a port and listens there.
+- id: ats156-010-01-q04
+  type: single_choice
+  difficulty: intermediate
+  learning_objective: Name the four values of a TCP connection.
+  source_readings:
+  - sections/section-010/module-10/course-010-ports-and-sockets.md
+  prompt: Which four values name one TCP connection on a host?
+  options:
+  - id: a
+    text: MAC address, IP address, port and protocol.
+    explanation: The MAC address is not part of the connection.
+  - id: b
+    text: Source port, destination port, TTL and length.
+    explanation: TTL and length are header fields, not names of a connection.
+  - id: c
+    text: Source address, source port, destination address and destination port.
+    explanation: Correct. Each connection has its own four values.
+  - id: d
+    text: Host name, IP address, port and process ID.
+    explanation: Names and process IDs are not part of the packets.
+  correct_option: c
+  explanation: A connection is named by its source address, source port, destination address and destination port.
+- id: ats156-010-01-q05
+  type: single_choice
+  difficulty: beginner
+  learning_objective: Name the well-known ports of common services.
+  source_readings:
+  - sections/section-010/module-10/course-020-well-known-ports.md
+  prompt: Which list pairs each service with its well-known port?
+  options:
+  - id: a
+    text: SSH 22, DNS 53, HTTP 80, HTTPS 443
+    explanation: Correct.
+  - id: b
+    text: SSH 23, DNS 53, HTTP 8080, HTTPS 443
+    explanation: Port 23 is Telnet, and 8080 is a common alternative for HTTP, not its well-known port.
+  - id: c
+    text: SSH 22, DNS 25, HTTP 80, HTTPS 8443
+    explanation: Port 25 is SMTP, and 8443 is not the well-known port of HTTPS.
+  - id: d
+    text: SSH 443, DNS 53, HTTP 80, HTTPS 22
+    explanation: SSH and HTTPS are swapped.
+  correct_option: a
+  explanation: SSH uses 22, DNS 53, HTTP 80 and HTTPS 443.
+- id: ats156-010-01-q06
+  type: single_choice
+  difficulty: beginner
+  learning_objective: Look up a port with getent services.
+  source_readings:
+  - sections/section-010/module-10/course-020-well-known-ports.md
+  prompt: Which command prints the name of the service that uses TCP port 5432?
+  options:
+  - id: a
+    text: '`ss -tln "sport = :5432"`'
+    explanation: That shows whether something listens on the port, not the name of the service.
+  - id: b
+    text: '`ip addr show 5432`'
+    explanation: '`ip addr` shows addresses of interfaces.'
+  - id: c
+    text: '`getent services 5432/tcp`'
+    explanation: Correct. It reads the entry from the service list.
+  - id: d
+    text: '`nc -l 5432`'
+    explanation: That starts a listener on the port.
+  correct_option: c
+  explanation: '`getent services <port>/<protocol>` looks up a port in `/etc/services`.'
+- id: ats156-010-01-q07
+  type: single_choice
+  difficulty: intermediate
+  learning_objective: Explain the limits of /etc/services.
+  source_readings:
+  - sections/section-010/module-10/course-020-well-known-ports.md
+  prompt: '`/etc/services` has a line for `postgresql 5432/tcp`. What does that line tell you?'
+  options:
+  - id: a
+    text: PostgreSQL is installed and running on the host.
+    explanation: The file is only a list of names; it says nothing about running programs.
+  - id: b
+    text: Port 5432 is usually used by PostgreSQL.
+    explanation: Correct. The file maps names to port numbers.
+  - id: c
+    text: A firewall allows port 5432.
+    explanation: The file has nothing to do with firewall rules.
+  - id: d
+    text: Only PostgreSQL may listen on port 5432.
+    explanation: Any program may use the port; the file only names the usual service.
+  correct_option: b
+  explanation: '`/etc/services` maps names to ports. `ss -tln` shows which ports are open.'
+- id: ats156-010-01-q08
+  type: single_choice
+  difficulty: intermediate
+  learning_objective: Explain why low ports need extra rights.
+  source_readings:
+  - sections/section-010/module-10/course-020-well-known-ports.md
+  prompt: 'The user `student` runs `nc -l 80` and gets `nc: Permission denied`. Why?'
+  options:
+  - id: a
+    text: A firewall blocks port 80.
+    explanation: The kernel refused the bind; no packet was involved.
+  - id: b
+    text: Port 80 is reserved for UDP.
+    explanation: HTTP uses TCP port 80, and `nc -l` uses TCP.
+  - id: c
+    text: Another program already uses port 80.
+    explanation: That gives a different error, `Address already in use`.
+  - id: d
+    text: Only root, or a program with `CAP_NET_BIND_SERVICE`, may listen on a port below 1024.
+    explanation: Correct. Ports below 1024 are privileged on Linux.
+  correct_option: d
+  explanation: On Linux, ports below `net.ipv4.ip_unprivileged_port_start` (1024) need root or `CAP_NET_BIND_SERVICE`.

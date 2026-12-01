@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 840 250" width="840" height="250" role="img" aria-labelledby="title desc">
+  <title id="title">The three port ranges</title>
+  <desc id="desc">The port numbers 0 to 65535 split into three ranges. System ports 0 to 1023, such as 22, 53, 80 and 443, need root to listen on Linux. User ports 1024 to 49151, such as 5432 and 8080. Dynamic ports 49152 to 65535. Linux picks the source ports of clients from its own range, 32768 to 60999.</desc>
+  <style>
+    .box { fill: #f4f5f7; stroke: #5b6472; stroke-width: 1.5; }
+    .ok { fill: #e3f5e8; stroke: #2f855a; stroke-width: 1.5; }
+    .link { fill: #eef2fb; stroke: #4a6fa5; stroke-width: 1.5; }
+    .warn { fill: #fdf3e1; stroke: #b7791f; stroke-width: 1.5; }
+    text { font-family: system-ui, -apple-system, "Segoe UI", sans-serif; font-size: 14px; fill: #1f2933; }
+    .code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 13px; }
+    .label { font-size: 13px; font-weight: 600; fill: #7b8494; }
+    .strong { font-weight: 600; }
+    .line { fill: none; stroke: #b7791f; stroke-width: 1.5; }
+  </style>
+  <rect class="warn" x="20" y="30" width="200" height="110" rx="8"/>
+  <text class="strong" x="36" y="56">system ports</text>
+  <text class="code" x="36" y="80">0 to 1023</text>
+  <text class="code" x="36" y="104">22 53 80 443</text>
+  <text x="36" y="127">root needed to listen</text>
+  <rect class="ok" x="230" y="30" width="370" height="110" rx="8"/>
+  <text class="strong" x="246" y="56">user ports</text>
+  <text class="code" x="246" y="80">1024 to 49151</text>
+  <text class="code" x="246" y="104">5432 8080</text>
+  <text x="246" y="127">any user may listen</text>
+  <rect class="link" x="610" y="30" width="210" height="110" rx="8"/>
+  <text class="strong" x="626" y="56">dynamic ports</text>
+  <text class="code" x="626" y="80">49152 to 65535</text>
+  <text x="626" y="104">owned by no service</text>
+  <path class="line" d="M480 160 L480 175 L760 175 L760 160"/>
+  <rect class="box" x="480" y="185" width="280" height="40" rx="8"/>
+  <text class="code" x="496" y="210">Linux client ports 32768-60999</text>
+  <text class="label" x="20" y="210">IANA ranges (RFC 6335)</text>
+</svg>

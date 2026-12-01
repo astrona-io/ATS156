@@ -1,0 +1,63 @@
+apiVersion: astrona.io/v1
+metadata:
+  name: ats-156-lab-010-02-01
+  docs:
+    prerequisites: docs/prerequisites.md
+    examQuestion: question.md
+    caseStudy: docs/case-study.md
+    guide: solution.md
+runtime:
+  # One Ubuntu 24.04 VM with ss, nc and two lab services. The image
+  # reference below is the only place to change when the course moves to
+  # another base image.
+  type: qemu
+  qemu:
+  - image:
+      type: oci
+      source: ghcr.io/astrona-io/ubuntu-qcow2-image:24.04-cks
+    cpus: 2
+    memoryMB: 2048
+    diskSizeGB: 25
+    display: false
+bootstrap:
+  init:
+  - name: seed-private-environment
+    type: file
+    source: vm/install.sh
+teardown:
+  keepCluster: false
+testing:
+  init:
+  - name: verify-start
+    description: Verify the starting state and reject the unfinished lab
+    type: file
+    source: vm/verify-start.sh
+  - name: reference-result
+    type: file
+    source: vm/apply-solution.sh
+  - name: wait-solved
+    description: Wait until the reference solution settles and every outcome passes
+    type: file
+    source: vm/wait-solved.sh
+validation:
+  scripts:
+  - name: tcp-port
+    description: "report.txt in the workspace has a tcp= line with the TCP port the beacon service listens on"
+    type: file
+    source: vm/validate-tcp-port.sh
+    points: 1
+  - name: udp-port
+    description: "report.txt has a udp= line with the UDP port the telemetry service listens on"
+    type: file
+    source: vm/validate-udp-port.sh
+    points: 1
+  - name: beacon-code
+    description: "report.txt has a code= line with the code that the beacon service sends to each client"
+    type: file
+    source: vm/validate-beacon-code.sh
+    points: 1
+  - name: udp-message
+    description: "The telemetry service received the datagram scout online"
+    type: file
+    source: vm/validate-udp-message.sh
+    points: 1

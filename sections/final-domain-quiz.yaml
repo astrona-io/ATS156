@@ -1,0 +1,343 @@
+# Final domain quiz. Contract: scripts/ci/question-bank.schema.json.
+# Keep question ids stable once published.
+schema_version: 1
+kind: question_bank
+id: ats156-final
+course_id: ATS156
+status: alpha
+provenance: Original practice material written for this course; not official exam questions.
+scope:
+  type: domain
+  id: final
+  title: Final Domain Quiz
+questions:
+- id: ats156-final-q01
+  type: single_choice
+  difficulty: beginner
+  learning_objective: Explain what a port is.
+  source_readings:
+  - sections/section-010/module-10/course-010-ports-and-sockets.md
+  prompt: What does the destination port in a TCP or UDP header name?
+  options:
+  - id: a
+    text: The network card that receives the packet.
+    explanation: That is the job of the MAC address.
+  - id: b
+    text: The router the packet goes to next.
+    explanation: Routes and gateways decide that.
+  - id: c
+    text: The service on the receiving host that gets the data.
+    explanation: Correct.
+  - id: d
+    text: The user who sent the packet.
+    explanation: Packets carry no user names.
+  correct_option: c
+  explanation: The destination port names one service on the receiving host.
+- id: ats156-final-q02
+  type: single_choice
+  difficulty: beginner
+  learning_objective: Explain the source port of a client.
+  source_readings:
+  - sections/section-010/module-10/course-010-ports-and-sockets.md
+  prompt: A browser connects to a web server on port 443. Who picks the source port of the connection?
+  options:
+  - id: a
+    text: The kernel of the client host, from its local port range.
+    explanation: Correct. On Linux the range is 32768 to 60999.
+  - id: b
+    text: The web server.
+    explanation: The server answers to the port that the client used.
+  - id: c
+    text: IANA, which fixes it at 443.
+    explanation: 443 is the destination port.
+  - id: d
+    text: The DNS server.
+    explanation: DNS turns names into addresses; it picks no ports.
+  correct_option: a
+  explanation: The client kernel picks a free source port, so the answer can find its way back.
+- id: ats156-final-q03
+  type: single_choice
+  difficulty: intermediate
+  learning_objective: Name the four values of a TCP connection.
+  source_readings:
+  - sections/section-010/module-10/course-010-ports-and-sockets.md
+  prompt: Two connections from the same client to `127.0.0.1:9007` are open at the same time. What keeps them apart?
+  options:
+  - id: a
+    text: Their destination ports differ.
+    explanation: Both go to port 9007.
+  - id: b
+    text: Their source ports differ.
+    explanation: Correct. Each connection has its own four values.
+  - id: c
+    text: Their destination addresses differ.
+    explanation: Both go to `127.0.0.1`.
+  - id: d
+    text: They cannot both be open at once.
+    explanation: A server can have many connections on one port.
+  correct_option: b
+  explanation: Source address, source port, destination address and destination port name each connection.
+- id: ats156-final-q04
+  type: single_choice
+  difficulty: beginner
+  learning_objective: Name the well-known ports of common services.
+  source_readings:
+  - sections/section-010/module-10/course-020-well-known-ports.md
+  prompt: Which port is the well-known port of HTTPS?
+  options:
+  - id: a
+    text: '22'
+    explanation: That is SSH.
+  - id: b
+    text: '53'
+    explanation: That is DNS.
+  - id: c
+    text: '80'
+    explanation: That is HTTP.
+  - id: d
+    text: '443'
+    explanation: Correct.
+  correct_option: d
+  explanation: SSH 22, DNS 53, HTTP 80, HTTPS 443.
+- id: ats156-final-q05
+  type: single_choice
+  difficulty: beginner
+  learning_objective: Look up a service with getent services.
+  source_readings:
+  - sections/section-010/module-10/course-020-well-known-ports.md
+  prompt: '`getent services dns` prints nothing. How do you find the port of DNS in `/etc/services`?'
+  options:
+  - id: a
+    text: '`getent services domain`, because the entry for DNS has the name `domain`.'
+    explanation: Correct.
+  - id: b
+    text: '`getent hosts dns`'
+    explanation: That looks up a host name, not a service.
+  - id: c
+    text: '`ss -tln "sport = :dns"`'
+    explanation: '`ss` shows open sockets, not the service list.'
+  - id: d
+    text: There is no entry for DNS in `/etc/services`.
+    explanation: There is one, under the name `domain`.
+  correct_option: a
+  explanation: In `/etc/services`, DNS has the name `domain`.
+- id: ats156-final-q06
+  type: single_choice
+  difficulty: intermediate
+  learning_objective: Explain the port ranges.
+  source_readings:
+  - sections/section-010/module-10/course-020-well-known-ports.md
+  prompt: Which range holds the system ports, which only root may listen on by default on Linux?
+  options:
+  - id: a
+    text: 49152 to 65535
+    explanation: Those are the dynamic ports.
+  - id: b
+    text: 1024 to 49151
+    explanation: Those are the user ports.
+  - id: c
+    text: 0 to 1023
+    explanation: Correct.
+  - id: d
+    text: 32768 to 60999
+    explanation: That is the Linux range for source ports of clients.
+  correct_option: c
+  explanation: 'IANA: system ports 0 to 1023, user ports 1024 to 49151, dynamic ports 49152 to 65535.'
+- id: ats156-final-q07
+  type: single_choice
+  difficulty: beginner
+  learning_objective: Describe the TCP three-way handshake.
+  source_readings:
+  - sections/section-010/module-20/course-010-the-tcp-handshake.md
+  prompt: What is the purpose of the three-way handshake?
+  options:
+  - id: a
+    text: To send the first bytes of data with no delay.
+    explanation: The handshake packets carry no data.
+  - id: b
+    text: To open a TCP connection and agree on the first sequence numbers of both sides.
+    explanation: Correct.
+  - id: c
+    text: To close a TCP connection.
+    explanation: FIN packets close a connection.
+  - id: d
+    text: To look up the port of the service.
+    explanation: The client already knows the port.
+  correct_option: b
+  explanation: SYN, SYN-ACK and ACK open the connection and set the sequence numbers.
+- id: ats156-final-q08
+  type: single_choice
+  difficulty: intermediate
+  learning_objective: Read TCP flags in tcpdump output.
+  source_readings:
+  - sections/section-010/module-20/course-010-the-tcp-handshake.md
+  prompt: A capture shows a client's `[S]` and then `[R.]` from the server host. What does the client report?
+  options:
+  - id: a
+    text: '`Connection refused`'
+    explanation: Correct. The RST means nothing listens on that port.
+  - id: b
+    text: The data that the server sent.
+    explanation: No connection was made, so no data flowed.
+  - id: c
+    text: A time-out after a minute.
+    explanation: A time-out happens when no answer comes at all.
+  - id: d
+    text: '`Permission denied`'
+    explanation: That comes from a local bind on a low port.
+  correct_option: a
+  explanation: An RST in answer to a SYN makes the client report "Connection refused".
+- id: ats156-final-q09
+  type: single_choice
+  difficulty: intermediate
+  learning_objective: Name the TCP states shown by ss.
+  source_readings:
+  - sections/section-010/module-20/course-010-the-tcp-handshake.md
+  prompt: In `ss -tan`, which state shows a TCP connection that is open and can carry data?
+  options:
+  - id: a
+    text: '`LISTEN`'
+    explanation: That is a server socket that waits for clients.
+  - id: b
+    text: '`TIME-WAIT`'
+    explanation: That is a connection that just closed.
+  - id: c
+    text: '`UNCONN`'
+    explanation: That is a bound UDP socket.
+  - id: d
+    text: '`ESTAB`'
+    explanation: Correct.
+  correct_option: d
+  explanation: Open connections show `ESTAB` on both ends.
+- id: ats156-final-q10
+  type: single_choice
+  difficulty: beginner
+  learning_objective: Compare TCP and UDP.
+  source_readings:
+  - sections/section-010/module-20/course-020-udp-and-when-to-use-it.md
+  prompt: Which statement about UDP is true?
+  options:
+  - id: a
+    text: UDP opens a connection with a handshake before it sends data.
+    explanation: That is TCP.
+  - id: b
+    text: UDP confirms every datagram with an ACK.
+    explanation: UDP has no acknowledgements.
+  - id: c
+    text: UDP sends single datagrams with no connection and no confirmation.
+    explanation: Correct.
+  - id: d
+    text: UDP and TCP share one port space, so port 53 is one port.
+    explanation: TCP port 53 and UDP port 53 are two different ports.
+  correct_option: c
+  explanation: UDP sends datagrams on their own; the program must handle loss itself.
+- id: ats156-final-q11
+  type: single_choice
+  difficulty: intermediate
+  learning_objective: Explain what a closed UDP port returns.
+  source_readings:
+  - sections/section-010/module-20/course-020-udp-and-when-to-use-it.md
+  prompt: A datagram arrives on a UDP port where nothing listens. What does the receiving host send back?
+  options:
+  - id: a
+    text: A TCP RST.
+    explanation: RST is a TCP flag.
+  - id: b
+    text: An ICMP port unreachable message.
+    explanation: Correct.
+  - id: c
+    text: A SYN-ACK.
+    explanation: That belongs to the TCP handshake.
+  - id: d
+    text: Nothing ever.
+    explanation: The kernel sends ICMP, though a firewall may drop it.
+  correct_option: b
+  explanation: A closed UDP port answers with ICMP port unreachable.
+- id: ats156-final-q12
+  type: single_choice
+  difficulty: beginner
+  learning_objective: List UDP sockets with ss.
+  source_readings:
+  - sections/section-010/module-20/course-020-udp-and-when-to-use-it.md
+  prompt: Which `ss` state marks a bound UDP socket?
+  options:
+  - id: a
+    text: '`LISTEN`'
+    explanation: That is a TCP server socket.
+  - id: b
+    text: '`ESTAB`'
+    explanation: That is an open TCP connection.
+  - id: c
+    text: '`SYN-SENT`'
+    explanation: That is a TCP client that waits for a SYN-ACK.
+  - id: d
+    text: '`UNCONN`'
+    explanation: Correct. UDP has no connection.
+  correct_option: d
+  explanation: '`ss -uln` lists bound UDP sockets as `UNCONN`.'
+- id: ats156-final-q13
+  type: single_choice
+  difficulty: beginner
+  learning_objective: List listening sockets with ss.
+  source_readings:
+  - sections/section-010/module-30/course-010-reading-ss.md
+  prompt: You want to see which program listens on TCP port 8080. Which command shows it?
+  options:
+  - id: a
+    text: '`ss -tln "sport = :8080"`'
+    explanation: Without `-p` there is no `Process` column.
+  - id: b
+    text: '`getent services 8080/tcp`'
+    explanation: That names the usual service, not the running program.
+  - id: c
+    text: '`sudo ss -tlpn "sport = :8080"`'
+    explanation: Correct.
+  - id: d
+    text: '`nc -zv 127.0.0.1 8080`'
+    explanation: That tests the port but does not name the program.
+  correct_option: c
+  explanation: '`-p` adds the program, and `sudo` lets `ss` show it for every user.'
+- id: ats156-final-q14
+  type: single_choice
+  difficulty: intermediate
+  learning_objective: Explain bind addresses.
+  source_readings:
+  - sections/section-010/module-30/course-020-bind-addresses-and-reachability.md
+  prompt: A service must accept connections from other hosts on every IPv4 address of its host. Which bind address does it need?
+  options:
+  - id: a
+    text: '`0.0.0.0`'
+    explanation: Correct.
+  - id: b
+    text: '`127.0.0.1`'
+    explanation: That accepts connections from the same host only.
+  - id: c
+    text: '`127.0.0.53`'
+    explanation: That is a loopback address too.
+  - id: d
+    text: '`255.255.255.255`'
+    explanation: That is the broadcast address.
+  correct_option: a
+  explanation: '`0.0.0.0` covers every IPv4 address of the host.'
+- id: ats156-final-q15
+  type: single_choice
+  difficulty: intermediate
+  learning_objective: Diagnose a local-only service.
+  source_readings:
+  - sections/section-010/module-30/course-020-bind-addresses-and-reachability.md
+  prompt: From `scout`, `curl -sS http://10.10.56.20:8080/` prints `Couldn't connect to server`. On `relay`, `sudo ss -tlpn` shows `127.0.0.1:8080` for the service. What is the right fix?
+  options:
+  - id: a
+    text: Open port 8080 in the firewall of `scout`.
+    explanation: The RST came from `relay`; no firewall blocked it.
+  - id: b
+    text: Change the port of the service to 80.
+    explanation: The port is not the problem; the address is.
+  - id: c
+    text: Restart `sshd` on `relay`.
+    explanation: SSH has nothing to do with the web service.
+  - id: d
+    text: Change the bind address of the service to `0.0.0.0` or `10.10.56.20` and restart it.
+    explanation: Correct.
+  correct_option: d
+  explanation: A service on loopback refuses connections from other hosts until it binds to a network address.
